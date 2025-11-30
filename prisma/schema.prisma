@@ -1,0 +1,104 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// -----------------------------
+// ENUM
+// -----------------------------
+enum assignment_role {
+  EO
+  ADMIN
+  MEMBER
+}
+
+// -----------------------------
+// MODELS
+// -----------------------------
+model User {
+  id              Int              @id @default(autoincrement())
+  name            String           @db.VarChar(64)
+  email           String           @unique @db.VarChar(64)
+  profile_picture String?          @unique @db.VarChar(64)
+  password        String           @db.VarChar(255)
+  created_at      DateTime         @default(now()) @db.Timestamptz(6)
+  updated_at      DateTime         @updatedAt @db.Timestamptz(6)
+
+  // Relations
+  comments        TaskComment[]
+  assignments     Assignment[]
+  notifications   Notification[]
+}
+
+model Event {
+  id          Int          @id @default(autoincrement())
+  unique_code String       @unique @db.VarChar(16)
+  name        String       @db.VarChar(64)
+  description String?
+  created_at  DateTime     @default(now()) @db.Timestamptz(6)
+  updated_at  DateTime     @updatedAt @db.Timestamptz(6)
+
+  // Relations
+  assignments Assignment[]
+}
+
+model Task {
+  id         Int            @id @default(autoincrement())
+  name       String         @db.VarChar(64)
+  is_done    Boolean
+  due_date   DateTime?      @db.Timestamptz(6)
+  created_at DateTime       @default(now()) @db.Timestamptz(6)
+  updated_at DateTime       @updatedAt @db.Timestamptz(6)
+
+  // Relations
+  comments   TaskComment[]
+}
+
+model Assignment {
+  id          Int              @id @default(autoincrement())
+  event_id    Int
+  user_id     Int
+  role        assignment_role?
+  custom_role String?          @db.VarChar(64)
+  created_at  DateTime         @default(now()) @db.Timestamptz(6)
+  updated_at  DateTime         @updatedAt @db.Timestamptz(6)
+
+  // Relations
+  event Event @relation(fields: [event_id], references: [id])
+  user  User  @relation(fields: [user_id], references: [id])
+}
+
+model TaskComment {
+  id         Int       @id @default(autoincrement())
+  user_id    Int
+  task_id    Int
+  content    String
+  created_at DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at DateTime  @updatedAt @db.Timestamptz(6)
+
+  // Relations
+  user User @relation(fields: [user_id], references: [id])
+  task Task @relation(fields: [task_id], references: [id])
+}
+
+model Notification {
+  id         Int      @id @default(autoincrement())
+  user_id    Int
+  subject    String    @db.VarChar(128)
+  body       String
+  is_read    Boolean   @default(false)
+  created_at DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at DateTime  @updatedAt @db.Timestamptz(6)
+
+  // Relations
+  user User @relation(fields: [user_id], references: [id])
+}
