@@ -25,6 +25,7 @@ const handler = NextAuth({
         const valid = await bcrypt.compare(credentials.password, user.password);
         if (!valid) return null;
 
+        console.log("iya sampai sini");
         return {
           id: String(user.id),
           name: user.name,

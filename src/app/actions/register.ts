@@ -1,6 +1,7 @@
 "use server"
 
 import { prisma } from "@/lib/prisma";
+import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
 
 const delay = (ms: any) => new Promise(resolve => setTimeout(resolve, ms));
@@ -17,11 +18,13 @@ export async function registerAction(prevState: any, formData: FormData) {
     }
   }
 
+  const hashedPassword = bcrypt.hashSync(password as string, 10);
+
   await prisma.user.create({
     data: {
       name,
       email,
-      password,
+      password: hashedPassword,
     },
   });
 
