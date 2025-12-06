@@ -6,8 +6,9 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
 import { getEvents } from "@/app/actions/dashboard/event";
+import Link from "next/link"
 
-export default function EventSection({ initialEventState }: any) {
+export default function EventSection() {
   const [loading, setLoading] = useState(true)
   const [events, setEvents] = useState<Array<EventDTO>>([])
   const [eventTypeState, setEventTypeState] = useState({
@@ -23,24 +24,7 @@ export default function EventSection({ initialEventState }: any) {
 
   if (loading) {
     return (
-      <>
-        <div>Loading</div>
-        <section className="px-6 py-3 flex flex-col-reverse md:flex-row md:justify-between">
-          {(!events.length) && (
-            <ToggleGroup variant="outline" value={eventTypeState.value} spacing={2} type="single">
-              {eventTypeState.type.map((e) => {
-                return (
-                  <ToggleGroupItem key={e} className="capitalize cursor-pointer" onClick={() => setEventTypeState({ value: e, type: eventTypeState.type })} value={e}>{e}</ToggleGroupItem>
-                )
-              })}
-            </ToggleGroup>
-          )}
-          <div className="flex gap-3">
-            <CreateEventDialog />
-            <Button variant="secondary">Join Event</Button>
-          </div>
-        </section>
-      </>
+      <div className="size-full flex items-center justify-center">Fetch Events...</div>
     )
   }
 
@@ -72,17 +56,19 @@ export default function EventSection({ initialEventState }: any) {
               {events.map((e) => {
                 return (
                   <li key={e.id}>
-                    <Card className="gap-0 p-0 h-full">
-                      <CardContent className="aspect-video p-0 m-0">
-                      </CardContent>
-                      <CardHeader className="border-t py-3">
-                        <CardTitle>{e.name}</CardTitle>
+                    <Link href={`/event/${e.id}`}>
+                      <Card className="gap-0 p-0 h-full">
+                        <CardContent className="aspect-video p-0 m-0">
+                        </CardContent>
+                        <CardHeader className="border-t py-3">
+                          <CardTitle>{e.name}</CardTitle>
 
-                        {e.description && (
-                          <CardDescription>{e.description}</CardDescription>
-                        )}
-                      </CardHeader>
-                    </Card>
+                          {e.description && (
+                            <CardDescription>{e.description}</CardDescription>
+                          )}
+                        </CardHeader>
+                      </Card>
+                    </Link>
                   </li>
                 )
               })}

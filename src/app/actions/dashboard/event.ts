@@ -3,6 +3,8 @@
 import { EventFactory } from "@/domain/event/event.repository";
 import { EventDTO } from "@/domain/event/event.dto";
 
+const delay = (ms: any) => new Promise(resolve => setTimeout(resolve, ms));
+
 export async function createEvent(prevState: any, formData: FormData) {
   const eventRepository = EventFactory.getInstance()
 
