@@ -40,7 +40,7 @@ export default function RegisterPage() {
               <FieldGroup>
                 <Field>
                   <FieldLabel>Name</FieldLabel>
-                  <Input required type="text" name="name" placeholder="name..." />
+                  <Input autoFocus={true} required type="text" name="name" placeholder="name..." />
                 </Field>
 
                 <Field>

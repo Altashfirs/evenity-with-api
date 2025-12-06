@@ -60,7 +60,7 @@ export default function LoginPage() {
               <FieldGroup>
                 <Field>
                   <FieldLabel>Email</FieldLabel>
-                  <Input required type="email" name="email" placeholder="email..." />
+                  <Input autoFocus={true} required type="email" name="email" placeholder="email..." />
                 </Field>
 
                 <Field>
